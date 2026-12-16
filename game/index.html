@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="lantern-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>TWIN LANTERNS</h1>
+        <p id="level-name">Spot the Difference</p>
+      </div>
+    </div>
+    <div class="stat big-stat" id="counter-box">
+      <span class="stat-label">DIFFERENCES</span>
+      <strong id="counter">0 / 8</strong>
+      <span id="remaining">8 LEFT</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">TIME</span>
+      <strong id="timer">2:00</strong>
+      <div id="time-track"><div id="time-fill"></div></div>
+    </div>
+    <div class="stat">
+      <span class="stat-label">SCORE</span>
+      <strong id="score">0</strong>
+      <span id="streak">streak ×1</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">HEARTS</span>
+      <strong id="hearts">♥♥♥</strong>
+      <span id="mistakes">no mistakes</span>
+    </div>
+    <nav id="tools" aria-label="Game tools">
+      <button id="hint-btn" type="button">💡 Hint <kbd>H</kbd></button>
+      <button id="pause-btn" type="button">❚❚ Pause</button>
+      <button id="restart-btn" type="button">↻ Restart <kbd>R</kbd></button>
+      <button id="sound-btn" type="button">♪ Sound on</button>
+    </nav>
+  </header>
+
+  <section id="stage-wrap">
+    <canvas id="stage" width="1184" height="468" aria-label="Two nearly identical pictures. Click a difference in either picture."></canvas>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <div id="overlay">
+      <div id="overlay-card">
+        <p class="eyebrow" id="overlay-eyebrow">A COZY HUNT IN THREE PLACES</p>
+        <h2 id="overlay-title">Twin Lanterns</h2>
+        <p id="overlay-text">Two pictures, almost twins. Click every difference you can find — in either picture — before the lanterns burn down.</p>
+        <div id="level-cards"></div>
+        <button id="primary-btn" type="button">▶ Start Level 1 — Lantern Harbor</button>
+        <p class="keys">Click either picture &nbsp;·&nbsp; <kbd>H</kbd> hint &nbsp;·&nbsp; <kbd>P</kbd> pause &nbsp;·&nbsp; <kbd>R</kbd> restart &nbsp;·&nbsp; <kbd>M</kbd> sound &nbsp;·&nbsp; <kbd>1–3</kbd> levels</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="progress-row">
+    <div id="pips" aria-label="Differences found"></div>
+    <p id="message">Find them all. A wrong click costs a heart — three mistakes end the hunt.</p>
+    <p id="best">Best score 0</p>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
